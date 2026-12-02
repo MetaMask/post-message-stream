@@ -89,6 +89,71 @@ describe('BrowserRuntimePostMessageStream', () => {
     ).not.toThrow();
   });
 
+  describe('when `sendMessage` returns a Promise', () => {
+    /**
+     * Mock `browser.runtime.sendMessage` to return the given Promise, and
+     * create a stream, which sends a handshake message.
+     *
+     * @param promise - The Promise to return from `sendMessage`.
+     * @returns The Promise returned by the rejection handler that the stream
+     * attached to the given Promise.
+     */
+    function createStreamWithSendMessageResult(
+      promise: Promise<unknown>,
+    ): Promise<unknown> {
+      const catchSpy = jest.spyOn(promise, 'catch');
+      const sendMessageSpy = jest
+        .spyOn(browser.runtime, 'sendMessage')
+        .mockReturnValue(promise);
+
+      const stream = new BrowserRuntimePostMessageStream({
+        name: 'foo',
+        target: 'bar',
+      });
+      stream.destroy();
+
+      expect(sendMessageSpy).toHaveBeenCalledWith({
+        target: 'bar',
+        data: 'SYN',
+      });
+      expect(catchSpy).toHaveBeenCalledTimes(1);
+
+      return catchSpy.mock.results[0].value;
+    }
+
+    it('ignores the rejection if there is no receiver', async () => {
+      const handled = createStreamWithSendMessageResult(
+        Promise.reject(
+          new Error(
+            'Could not establish connection. Receiving end does not exist.',
+          ),
+        ),
+      );
+
+      expect(await handled).toBeUndefined();
+    });
+
+    it('does not ignore other rejections', async () => {
+      const error = new Error('Extension context invalidated.');
+      const handled = createStreamWithSendMessageResult(Promise.reject(error));
+
+      await expect(handled).rejects.toBe(error);
+    });
+
+    it('does not ignore rejections that are not errors', async () => {
+      // eslint-disable-next-line prefer-promise-reject-errors
+      const handled = createStreamWithSendMessageResult(Promise.reject('foo'));
+
+      await expect(handled).rejects.toBe('foo');
+    });
+
+    it('does nothing if the Promise resolves', async () => {
+      const handled = createStreamWithSendMessageResult(Promise.resolve());
+
+      expect(await handled).toBeUndefined();
+    });
+  });
+
   it('can communicate between streams and be destroyed', async () => {
     // Initialize sender stream
     const streamA = new BrowserRuntimePostMessageStream({

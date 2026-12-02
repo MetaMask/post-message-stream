@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Prevent unhandled Promise rejection in `BrowserRuntimePostMessageStream` when there is no receiver for a message ([#PRNUM](https://github.com/MetaMask/post-message-stream/pull/PRNUM))
+  - The `Could not establish connection. Receiving end does not exist.` error is expected when the other side of the stream is not listening yet, and is now ignored. Other errors are not affected.
+
 ## [10.0.0]
 
 ### Changed
