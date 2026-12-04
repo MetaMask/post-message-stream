@@ -91,7 +91,7 @@
     "typedoc": "^0.28.2",
     "typescript": "~4.9.5"
   },
-  "packageManager": "yarn@4.9.1",
+  "packageManager": "yarn@4.19.0+sha256.070ffef2a2b6877cd871864c16e29e8dd64a1a69cb493aaf4836c9d53c143163",
   "engines": {
     "node": "^18.18 || ^20.14 || >=22"
   },
