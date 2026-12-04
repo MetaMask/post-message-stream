@@ -9,13 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [10.0.1]
 
-### Uncategorized
-
-- chore: bump Yarn to `4.19.0` and align config with module template ([#183](https://github.com/MetaMask/post-message-stream/pull/183))
-
 ### Fixed
 
-- fix: Catch promise rejections from the browser ([#182](https://github.com/MetaMask/post-message-stream/pull/182))
+- Catch promise rejections from the browser in `BrowserRuntimePostMessageStream` ([#182](https://github.com/MetaMask/post-message-stream/pull/182))
 
 ## [10.0.0]
 
