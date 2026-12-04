@@ -47,11 +47,18 @@ export class BrowserRuntimePostMessageStream extends BasePostMessageStream {
     // This returns a Promise, which resolves if the receiver responds to the
     // message. Rather than responding to specific messages, we send new
     // messages in response to incoming messages, so we don't care about the
-    // Promise.
-    this._getRuntime().sendMessage({
-      target: this.#target,
-      data,
-    });
+    // Promise, besides catching errors.
+    this._getRuntime()
+      .sendMessage({
+        target: this.#target,
+        data,
+      })
+      .catch((error) =>
+        console.error(
+          `Failed to send message from "${this.#name}" to browser runtime:`,
+          error,
+        ),
+      );
   }
 
   private _onMessage(message: PostMessageEvent): void {
