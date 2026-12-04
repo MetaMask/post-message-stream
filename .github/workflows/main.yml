@@ -72,7 +72,7 @@ jobs:
       - analyse-code
       - build-lint-test
       - check-workflows
-    permissions: { }
+    permissions: {}
     env:
       RESULTS: ${{ toJSON(needs.*.result) }}
     steps:
