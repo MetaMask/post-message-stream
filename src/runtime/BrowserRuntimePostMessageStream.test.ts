@@ -3,7 +3,7 @@ import { BrowserRuntimePostMessageStream } from './BrowserRuntimePostMessageStre
 describe('BrowserRuntimePostMessageStream', () => {
   beforeEach(() => {
     const addListener = jest.fn();
-    const sendMessage = jest.fn().mockImplementation((message) => {
+    const sendMessage = jest.fn().mockImplementation(async (message) => {
       // Propagate message to all listeners.
       addListener.mock.calls.forEach(([listener]) => {
         setTimeout(() => listener(message));
@@ -64,7 +64,7 @@ describe('BrowserRuntimePostMessageStream', () => {
 
   it('supports chrome.runtime', () => {
     const addListener = jest.fn();
-    const sendMessage = jest.fn().mockImplementation((message) => {
+    const sendMessage = jest.fn().mockImplementation(async (message) => {
       // Propagate message to all listeners.
       addListener.mock.calls.forEach(([listener]) => {
         setTimeout(() => listener(message));
