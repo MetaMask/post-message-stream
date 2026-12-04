@@ -132,4 +132,30 @@ describe('BrowserRuntimePostMessageStream', () => {
     expect(streamA.destroyed).toBe(true);
     expect(streamB.destroyed).toBe(true);
   });
+
+  it('logs sendMessage rejections', async () => {
+    const error = new Error(
+      'Could not establish connection. Receiving end does not exist.',
+    );
+    jest
+      .spyOn(browser.runtime, 'sendMessage')
+      .mockImplementation()
+      .mockRejectedValue(error);
+
+    const spy = jest.spyOn(console, 'error');
+
+    const stream = new BrowserRuntimePostMessageStream({
+      name: 'foo',
+      target: 'bar',
+    });
+
+    stream.write(1);
+
+    await new Promise((resolve) => setTimeout(resolve));
+
+    expect(spy).toHaveBeenCalledWith(
+      `Failed to send message from "foo" to browser runtime:`,
+      error,
+    );
+  });
 });

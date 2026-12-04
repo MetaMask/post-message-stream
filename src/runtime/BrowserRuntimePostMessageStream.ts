@@ -53,7 +53,12 @@ export class BrowserRuntimePostMessageStream extends BasePostMessageStream {
         target: this.#target,
         data,
       })
-      .catch(console.error);
+      .catch((error) =>
+        console.error(
+          `Failed to send message from "${this.#name}" to browser runtime:`,
+          error,
+        ),
+      );
   }
 
   private _onMessage(message: PostMessageEvent): void {
